@@ -1,0 +1,27 @@
+[Unit]
+Description=Local LLM Client — background daemon mode
+Documentation=https://github.com/Deveeelloopase/Local-LLM
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# This unit only keeps a placeholder process alive, so it gets no privileges.
+# The llm CLI and web UI do not need it; disable it unless you replace
+# ExecStart with your own background script (and then grant what that needs).
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+ExecStart=/bin/sleep infinity
+
+Restart=on-failure
+RestartSec=15
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=local-llm-client
+
+[Install]
+WantedBy=multi-user.target

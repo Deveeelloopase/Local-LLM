@@ -1,0 +1,324 @@
+Starting...
+[2026-12-01 23:30:58]  INFO      api_server            Log format: minimal → /home/deve-oops/AMB-OPT/local-llm-cloud/logs/llm_server.log
+[2026-12-01 23:30:58]  INFO      api_server            ⚡ Local LLM Cloud v1.0.0 starting
+[2026-12-01 23:30:58]  INFO      api_server            BitNet enabled: False
+[2026-12-01 23:30:58]  INFO      uvicorn.error         Started server process [210719]
+[2026-12-01 23:30:58]  INFO      uvicorn.error         Waiting for application startup.
+[2026-12-01 23:30:58]  INFO      api_server            ╔══ Local LLM Cloud v1.0.0 starting (pid=210719) ══╗
+[2026-12-01 23:30:58]  INFO      api_server            === Running startup validation ===
+[2026-12-01 23:30:58]  INFO      api_server            ✓ llama-cpp-python available
+[2026-12-01 23:30:58]  INFO      api_server            ✓ aiosqlite available
+[2026-12-01 23:30:58]  INFO      api_server            ✓ SPECTRE PYTHONPATH applied
+[2026-12-01 23:30:58]  INFO      model_unified_env     BitNetState loaded from /home/deve-oops/.config/local-llm/bitnet_state.json (available=False)
+[2026-12-01 23:30:59]  INFO      api_server            ✓ Model: loader ready  (profile='qwen3-4b'  backend=gguf)
+[2026-12-01 23:30:59]  INFO      api_server            === Startup validation passed ===
+[2026-12-01 23:30:59]  INFO      hardware_detector     Starting hardware detection ...
+[2026-12-01 23:30:59]  INFO      hardware_detector     Adaptive facts: ram_channels=2  bw_theoretical=38.4 GB/s  gtt_total=8932 bw_measured=7.7 GB/s  llama_cpp_backends=['gpu', 'cpu']  gpu_offload=True
+[2026-12-01 23:30:59]  INFO      hardware_detector     Detection done: 1 GPU(s), primary=Advanced Micro Devices, Inc. [AMD/ATI] Picasso/Raven 2 [Radeon Vega Series / Radeon Vega Mobile Series] (rev c1), recommended=rocm
+[2026-12-01 23:30:59]  INFO      api_server            GPU detection: rocm (1 GPU(s))
+[2026-12-01 23:31:00]  WARNING   hardware_profiles     Bandwidth probe returned 7.7 GB/s = 20% of theory (38.4 GB/s) — below the 30% plausibility floor. The probe is almost certainly single-threaded or ran into cache contention; using theory. To fix: run the probe on all physical cores with a buffer larger than L3, several passes, median.
+[2026-12-01 23:31:00]  INFO      hardware_profiles     Bandwidth selection: 38.4 GB/s (theory (probe 20% < 30% floor))
+[2026-12-01 23:31:00]  INFO      hardware_profiles     target_tps=8.00 from tier_default (no bench, no model size yet — will refine after load)
+[2026-12-01 23:31:00]  INFO      hardware_profiles     UMA APU budget (carve-out ONLY): carve_out=2048 MB gtt=8932 MB (not used) reserve=200 MB
+[2026-12-01 23:31:00]  INFO      hardware_profiles     Applying profile‑specific overrides for 'apu_2gb': {'context_length': 4096, 'n_batch': 2048, 'n_parallel': 1, 'flash_attn': True, 'context_vs_layers_priority': 'layers', 'kv_cache_quant': 'f16', 'speculative_decoding': True, 'use_mlock': False}
+[2026-12-01 23:31:00]  INFO      hardware_profiles     Computed profile: name=apu_2gb target_tps=8.00 [tier_default] n_batch=2048/512 ctx=4096 kv=f16 n_parallel=1 spec=True priority=layers mlock=False [ram_ch=2 bw_meas=7.7 bw_theo=38.4 gtt=8932 eff_vram=8285]
+[2026-12-01 23:31:00]  INFO      api_server            autoconfig: machine: AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx · 4c/8t · RAM 17864 MB (2-ch, 25.0 GB/s) · hip (Advanced Micro Devices, Inc. [AMD/ATI] Picasso/Raven 2 [Radeon Vega Series / Radeon Vega Mobile Series] (rev c1), unified)
+[2026-12-01 23:31:00]  INFO      api_server            autoconfig: budgets: RAM 13398 MB · device 8038 MB · resident: qwen3-4b, qwen3-0.6b
+[2026-12-01 23:31:00]  INFO      api_server            autoconfig:   granite-4.2-8b           ok        on demand ngl=40  ctx=4096   kv=q8_0  ram=5878 MB dev=5640 MB speed=3.27 tok/s (bench)
+[2026-12-01 23:31:00]  INFO      api_server            autoconfig:   qwen3-8b                 ok        on demand ngl=36  ctx=4096   kv=f16   ram=5626 MB dev=5266 MB speed=3.76 tok/s (bench)
+[2026-12-01 23:31:00]  INFO      api_server            autoconfig:   qwen3-4b                 ok        AUTOLOAD  ngl=36  ctx=4096   kv=f16   ram=3213 MB dev=2988 MB speed=4.96 tok/s (bench)
+[2026-12-01 23:31:00]  INFO      api_server            autoconfig:   qwen3-0.6b               ok        AUTOLOAD  ngl=28  ctx=4096   kv=f16   ram=1313 MB dev=1191 MB speed=34.67 tok/s (bench)
+[2026-12-01 23:31:00]  INFO      api_server            autoconfig:   ggml-model               ok        on demand ngl=0   ctx=4096   kv=f16   ram=1560 MB dev=0 MB speed=17.86 tok/s (roofline)
+[2026-12-01 23:31:00]  INFO      api_server            autoconfig:   calibration qwen3-4b: cached
+[2026-12-01 23:31:00]  INFO      api_server            autoconfig:   calibration qwen3-0.6b: cached
+[2026-12-01 23:31:00]  INFO      api_server            autoconfig: computed profiles written to /var/lib/local-llm/model_profiles.json
+[2026-12-01 23:31:00]  INFO      api_server            Memory budget: vram_target=0.95 ram_target=0.75 (source=memory.ram_utilization_target)
+[2026-12-01 23:31:00]  INFO      vram_manager          VRAMManager: 2.1 GB total, target util=95.0%, defrag threshold=30.0%, bg interval=60.0s, cuda=False, mps=False
+[2026-12-01 23:31:00]  INFO      vram_manager          Background defrag thread started (interval=60.0s)
+[2026-12-01 23:31:00]  INFO      ram_optimizer         RAMOptimizer: max=13398 MB lz4=True max_mmaps=64 max_prefetch=16
+[2026-12-01 23:31:00]  INFO      swap_handler          SwapHandler: dir=/var/lib/local-llm/swap max=32.0GB compress=True recovered=0 entries
+[2026-12-01 23:31:00]  INFO      hybrid_manager        HybridMemoryManager: vram=2048MB ram=17864MB ssd=32768MB compress=True
+[2026-12-01 23:31:01]  INFO      seq_planner           continuous_batching.n_seq_max=auto → 4  (n_ctx=4096 weights=2382MB avail=14316MB cores=4)
+[2026-12-01 23:31:01]  WARNING   hardware_profiles     Bandwidth probe returned 7.7 GB/s = 20% of theory (38.4 GB/s) — below the 30% plausibility floor. The probe is almost certainly single-threaded or ran into cache contention; using theory. To fix: run the probe on all physical cores with a buffer larger than L3, several passes, median.
+[2026-12-01 23:31:01]  INFO      hardware_profiles     Bandwidth selection: 38.4 GB/s (theory (probe 20% < 30% floor))
+[2026-12-01 23:31:01]  INFO      hardware_profiles     target_tps=8.00 from tier_default (no bench, no model size yet — will refine after load)
+[2026-12-01 23:31:01]  INFO      hardware_profiles     UMA APU budget (carve-out ONLY): carve_out=2048 MB gtt=8932 MB (not used) reserve=200 MB
+[2026-12-01 23:31:01]  INFO      hardware_profiles     Applying profile‑specific overrides for 'apu_2gb': {'context_length': 4096, 'n_batch': 2048, 'n_parallel': 1, 'flash_attn': True, 'context_vs_layers_priority': 'layers', 'kv_cache_quant': 'f16', 'speculative_decoding': True, 'use_mlock': False}
+[2026-12-01 23:31:01]  INFO      hardware_profiles     Computed profile: name=apu_2gb target_tps=8.00 [tier_default] n_batch=2048/512 ctx=4096 kv=f16 n_parallel=1 spec=True priority=layers mlock=False [ram_ch=2 bw_meas=7.7 bw_theo=38.4 gtt=8932 eff_vram=8285]
+[2026-12-01 23:31:01]  INFO      model_loader          ModelLoader profile=apu_2gb vram_budget=1745MB
+[2026-12-01 23:31:01]  INFO      drive_pipeline        CPUThrottler: 4 physical cores → 4 threads
+[2026-12-01 23:31:01]  INFO      drive_pipeline        All BLAS thread env vars → 4
+[2026-12-01 23:31:01]  INFO      model_loader          AsyncWeightPipeline disabled (model_loader.async_weight_pipeline_enabled=false) — no madvise prefetch thread will run. The prefetch guesses layer byte ranges from file size with no feedback from llama.cpp, so on memory-bandwidth-bound hardware it competes with decode rather than helping it. See config.yaml's model_loader.async_weight_pipeline_enabled comment for how to benchmark a change.
+[2026-12-01 23:31:01]  INFO      api_server            Kernels subsystem: enabled=False
+[2026-12-01 23:31:01]  INFO      inference_engine      BitNet disabled by config — skipping BitNet loader
+[2026-12-01 23:31:01]  INFO      inference_engine      Drive pipeline active
+[2026-12-01 23:31:01]  INFO      scheduler             Scheduler initialization starting...
+[2026-12-01 23:31:01]  INFO      scheduler             Scheduler AIMD config: target_tps=3.1 batch=[1,1] interval=5.0s hysteresis=2 margins=[0.85, 0.95]
+[2026-12-01 23:31:01]  INFO      scheduler             Scheduler queue limits: per_priority=64 total=256
+[2026-12-01 23:31:01]  INFO      scheduler             Priority weights configured: {'LOW': 1, 'NORMAL': 2, 'HIGH': 4, 'URGENT': 8} (ratio: 8.0:1)
+[2026-12-01 23:31:01]  INFO      scheduler             Scheduler preemption persistence: disabled (in-memory only)
+[2026-12-01 23:31:01]  INFO      scheduler             Scheduler initialized: batch=1 queue=[64,256] prune_interval=10.0s preempt_persist=disabled thermal_throttle=inactive
+[2026-12-01 23:31:01]  INFO      inference_engine      UniversalKernelManager disabled (kernels.enabled=false) — GGUF path does not use PyTorch kernels
+[2026-12-01 23:31:01]  INFO      inference_engine      Faulthandler enabled → /var/lib/local-llm/crash.log
+[2026-12-01 23:31:01]  INFO      inference_engine      Native llama.cpp log → /var/lib/local-llm/llama_native.log
+[2026-12-01 23:31:01]  INFO      inference_engine      BitNet disabled — not registering BitNet models
+[2026-12-01 23:31:01]  INFO      inference_engine      InferenceEngine v1.0.0 initialised (GGUF + BitNet, unified)
+[2026-12-01 23:31:01]  INFO      inference_engine      Continuous batching enabled in config: n_seq_max=4 kv_unified=True (batched engine will initialize on first generate_stream call once a model is loaded)
+[2026-12-01 23:31:01]  INFO      inference_engine      Scheduler start task enqueued
+[2026-12-01 23:31:01]  INFO      inference_engine      Slot health check started
+[2026-12-01 23:31:01]  INFO      api_server            ✓ GPU: rocm (1)
+[2026-12-01 23:31:01]  INFO      scheduler             Scheduler background tasks started
+[2026-12-01 23:31:01]  INFO      speculative_engine    SpeculativeEngine: draft=qwen3-0.6b target=qwen3-8b k=8 top_p=0.90 adaptive=True
+[2026-12-01 23:31:01]  INFO      throughput_optimizer  ThroughputOptimizer: speculative decoding enabled (draft=qwen3-0.6b, k=8)
+[2026-12-01 23:31:01]  INFO      nvme_kv_cache         NVMeKVCache: /var/lib/local-llm/swap/kv_cache (max=10.0 GB, 0 entries, 0.0 MB used)
+[2026-12-01 23:31:01]  INFO      throughput_optimizer  ThroughputOptimizer: NVMe KV cache enabled at /var/lib/local-llm/swap/kv_cache
+[2026-12-01 23:31:01]  INFO      throughput_optimizer  ThroughputOptimizer initialized: max_slots=1, queue_depth=64, spec=enabled, kv_cache=enabled
+[2026-12-01 23:31:01]  INFO      api_server            ThroughputOptimizer: draft=qwen3-0.6b spec_k=8
+[2026-12-01 23:31:01]  INFO      telemetry             Telemetry collection started (base interval=5.0s)
+[2026-12-01 23:31:01]  INFO      api_server            Autoload order: reserved (primary) first, then residual (draft)
+[2026-12-01 23:31:01]  INFO      model_loader          Load [76a79c58]: model_id='qwen3-4b' path='/home/deve-oops/models/Qwen3-4B-Q4_K_M.gguf'
+[2026-12-01 23:31:01]  INFO      model_loader          ModelLoader: 'qwen3-4b' target_tps=4.96 [bench_file] KV=f16
+[2026-12-01 23:31:01]  INFO      model_loader          Pre‑flight: model='qwen3-4b' size=2381.6MB required=2741MB usable=49107MB est TPS=4.47 status=comfortable
+[2026-12-01 23:31:01]  INFO      model_loader          Load [76a79c58]: initiating load
+[2026-12-01 23:31:01]  INFO      model_loader          Skipping NVMe sysctls (system.allow_kernel_tuning=false) — dirty_* / vfs_cache_pressure left at host defaults
+[2026-12-01 23:31:01]  INFO      model_loader          Context sizing for 'qwen3-4b': n_ctx_train=40960, profile_floor=4096, kv_bytes/token=override, computed=4096, chosen=4096 (mc.context_length=4096)
+[2026-12-01 23:31:01]  INFO      drive_pipeline        NVMe advisor: model=2381MB  ram_free=9841MB
+[2026-12-01 23:31:01]  INFO      drive_pipeline        NVMe: WILLNEED — pre-caching 2381MB (fits 40% of free RAM)
+[2026-12-01 23:31:01]  INFO      layer_streamer        Backend: llama_cpp
+[2026-12-01 23:31:01]  INFO      layer_streamer        AdaptiveLoader: cpus=logical:8 physical:4 threads=4 batch_threads=4 parallel=1
+[2026-12-01 23:31:01]  INFO      layer_streamer        Continuous batching requested: n_seq_max=4 kv_unified=True n_outputs_max=4 (applied via Llama(**kwargs) → context_params C struct)
+[2026-12-01 23:31:01]  INFO      layer_streamer        Load attempt 1/5: n_ctx=4096 n_batch=2048 n_ubatch=512 gpu=37 parallel=1
+[2026-12-01 23:31:01]  INFO      capabilities          llama-cpp-python caps: version=0.3.36 gpu_offload=True cache=LlamaRAMCache longest_prefix=True scores_bloat=True batch_api=False | continuous_batching: n_seq_max=True kv_unified=True llama_batch=True(llama_cpp._internals.LlamaBatch) add_sequence=True ctx_decode=True seq_rm=True params_default(n_seq_max=1 kv_unified=False)
+[2026-12-01 23:31:01]  INFO      inference_engine      LeanLlama active: stripping scores from save_state (llama-cpp-python 0.3.36, saves n_tokens×vocab×4 B per cached prefix)
+[2026-12-01 23:31:01]  INFO      conversation_store    Conversation store: postgresql initialized (pool size=10)
+[2026-12-01 23:31:02]  INFO      key_store             KeyStore initialized: backend=postgresql
+[2026-12-01 23:31:02]  INFO      api_server            ✓ KeyStore enabled
+[2026-12-01 23:31:02]  INFO      suspend_inhibitor     SuspendInhibitor: active (sleep:idle:handle-lid-switch:handle-suspend-key:handle-hibernate-key:handle-power-key) — host will not suspend/idle-sleep while this process runs.
+[2026-12-01 23:31:02]  INFO      api_server            ╚══ Ready  GPUs=1  CPU=4C/8T  RAM=17864MB  profile=apu_2gb  auth=keystore ══╝
+[2026-12-01 23:31:02]  INFO      api_server            ════════════════════════════════════════════════════════════════════════════════════════════════════
+[2026-12-01 23:31:02]  INFO      uvicorn.error         Application startup complete.
+[2026-12-01 23:31:02]  INFO      uvicorn.error         Uvicorn running on http://127.0.0.1:8080 (Press CTRL+C to quit)
+[2026-12-01 23:31:04]  INFO      layer_streamer        ✓ Load successful in 2.87s | model=Qwen3-4B-Q4_K_M.gguf gpu=req=37 actual=37 | ctx=req=4096 actual=4096 | batch=2048/512 parallel=1
+[2026-12-01 23:31:04]  INFO      layer_streamer        n_seq_max=4 will be applied by BatchedInferenceEngine context rebuild on first request (kwargs passthrough does not modify context_params on this llama-cpp-python build): n_seq_max mismatch: requested 4, context has 1 — Llama(**kwargs) did not apply it
+[2026-12-01 23:31:04]  INFO      layer_streamer        prefix cache sized from KV math: 147456 B/token, want=1216 MB, cap=4412 MB -> 1216 MB
+[2026-12-01 23:31:04]  INFO      layer_streamer        LlamaRAMCache attached (capacity=1216 MB) — longest-prefix lookup active
+[2026-12-01 23:31:04]  INFO      model_loader          VRAM tracker: skipping bookkeeping for 'qwen3-4b' (est 2381 MB, carve-out budget 1745 MB, GTT total 8932 MB). Model is running from GTT-addressable RAM, not the carve-out — see /v1/metrics for the driver-reported allocation.
+[2026-12-01 23:31:04]  INFO      model_loader          Loaded 'qwen3-4b' 3.0s | backend=llama_cpp | gpu=36/36 | strategy=manual | vram=2381MB
+[2026-12-01 23:31:04]  INFO      model_loader          Model 'qwen3-4b' loaded in 3.20s | gpu=36/36
+[2026-12-01 23:31:04]  INFO      api_server            ✓ Autoloaded: qwen3-4b (3213 MB)
+[2026-12-01 23:31:04]  INFO      chat_template         chat_template: qwen3-4b uses its embedded template (dialect=qwen3, think-switch=True)
+[2026-12-01 23:31:04]  WARNING   hardware_profiles     Bandwidth probe returned 7.7 GB/s = 20% of theory (38.4 GB/s) — below the 30% plausibility floor. The probe is almost certainly single-threaded or ran into cache contention; using theory. To fix: run the probe on all physical cores with a buffer larger than L3, several passes, median.
+[2026-12-01 23:31:04]  INFO      api_server            capability: model=qwen3-4b backend=llama_cpp gpu_layers=36 cpu_layers=0 threads=4 ctx=4096 template=qwen3 mode=single_process batching=on(n_seq_max=4) bandwidth=38.4GB/s(theory (probe 20% < 30% floor))
+[2026-12-01 23:31:04]  INFO      inference_engine      Batched engine device budget: 10677 MB (carve-out/VRAM 1745 + GTT 8932)
+[2026-12-01 23:31:04]  INFO      batched_engine        BatchedInferenceEngine: n_seq_max=4 (ctx=4, pf_reserved=0) n_ctx=4096 n_batch=2048 n_vocab=151936 eos=151645 prefill_chunk=511
+[2026-12-01 23:31:04]  INFO      batched_engine        _rebuild_context feasibility: need=1954 MB (weights=2381 new_ctx=1442 kv=1280 compute=160 output=2 kv_unified=True kv_seqs=1) ram_free=12602 device_budget=10677 — allowed
+[2026-12-01 23:31:05]  INFO      inference_engine      BatchedInferenceEngine initialized for qwen3-4b: n_seq_max=4 kv_unified=True prefill_chunk=511 pf_enabled=False
+[2026-12-01 23:31:05]  INFO      batched_engine        admit seq_id=0 rid=warmup-q prompt_len=1 reused=0
+[2026-12-01 23:31:05]  INFO      api_server            Runtime limits: tier=small decode_tps=4.96 prefill_tps=0.00 ctx=4096 resume_chunk=1191 response=2382 idle=600s
+[2026-12-01 23:31:05]  INFO      api_server            ✓ Warmed up: qwen3-4b
+[2026-12-01 23:31:05]  INFO      model_loader          Load [f782a12c]: model_id='qwen3-0.6b' path='/home/deve-oops/models/Qwen3-0.6B-Q8_0.gguf'
+[2026-12-01 23:31:05]  INFO      model_loader          ModelLoader: 'qwen3-0.6b' target_tps=34.67 [bench_file] KV=f16
+[2026-12-01 23:31:05]  INFO      model_loader          Pre‑flight: model='qwen3-0.6b' size=609.8MB required=833MB usable=49107MB est TPS=31.20 status=comfortable
+[2026-12-01 23:31:05]  INFO      model_loader          Load [f782a12c]: initiating load
+[2026-12-01 23:31:05]  ERROR     api_server            ✗  Autoload 'qwen3-0.6b': Insufficient VRAM: available -836MB < minimum 100MB. Unload other models or adjust memory settings.
+[2026-12-01 23:31:05]  INFO      batched_engine        evict seq=0 rid=warmup-q gen=1 retained=2
+[2026-12-01 23:34:04]  INFO      batched_engine        admit seq_id=1 rid=7e11db9c prompt_len=10 reused=0
+[2026-12-01 23:34:52]  INFO      batched_engine        evict seq=1 rid=7e11db9c gen=128 retained=137
+[2026-12-01 23:34:52]  WARNING   api_server            Decode 2.67 tok/s for 'qwen3-4b' is 54% of its benchmark (4.96 tok/s, KV=f16). Likely configuration drift or contention — run `llm-server calibrate --force` with the service stopped.
+[2026-12-01 23:34:52]  INFO      api_server            POST /v1/chat/completions → 200  48376.9ms  tok=124  ttft=2395ms  dec_tps=2.67  key=cli  id=7e11db9c
+[2026-12-01 23:34:53]  INFO      vram_manager          VRAM defragmentation is a no-op on this hardware (no CUDA / no MPS backend); skipping defrag calls silently from now on
+[2026-12-01 23:37:28]  INFO      batched_engine        admit seq_id=1 rid=75007d14 prompt_len=84 reused=8
+[2026-12-01 23:42:30]  INFO      telemetry             Unusual reading: gpu_0_util=8.00 (z=9.9, mean=0.08)
+[2026-12-01 23:46:34]  INFO      api_server            ADMIN: key_sha256=f986d999 action=list_keys target=
+[2026-12-01 23:47:15]  INFO      key_store             Deleted key 'web1' (soft=False)
+[2026-12-01 23:47:15]  INFO      api_server            ADMIN: key_sha256=f986d999 action=delete_key target=web1 success=True extra=None
+[2026-12-01 23:47:28]  INFO      batched_engine        evict seq=1 rid=75007d14 gen=1769 retained=1852
+[2026-12-01 23:47:28]  WARNING   api_server            Decode 2.73 tok/s for 'qwen3-4b' is 55% of its benchmark (4.96 tok/s, KV=f16). Likely configuration drift or contention — run `llm-server calibrate --force` with the service stopped.
+[2026-12-01 23:47:28]  INFO      api_server            POST /v1/chat/completions → 200  600724.8ms  tok=1626  ttft=5930ms  dec_tps=2.73  key=cli  id=75007d14
+[2026-12-01 23:47:32]  INFO      key_store             Deleted key 'web2' (soft=False)
+[2026-12-01 23:47:32]  INFO      api_server            ADMIN: key_sha256=f986d999 action=delete_key target=web2 success=True extra=None
+[2026-12-01 23:47:43]  INFO      key_store             Deleted key 'web3' (soft=False)
+[2026-12-01 23:47:43]  INFO      api_server            ADMIN: key_sha256=f986d999 action=delete_key target=web3 success=True extra=None
+[2026-12-01 23:47:48]  INFO      key_store             Deleted key 'web' (soft=False)
+[2026-12-01 23:47:48]  INFO      api_server            ADMIN: key_sha256=f986d999 action=delete_key target=web success=True extra=None
+[2026-12-01 23:47:49]  INFO      telemetry             Unusual reading: gpu_0_temp=47.00 (z=4.2, mean=52.55)
+[2026-12-01 23:47:53]  INFO      api_server            ADMIN: key_sha256=f986d999 action=list_keys target=
+[2026-12-01 23:48:12]  INFO      key_store             Created API key 'web' (hash=201b237f..., max_out=0, max_secs=0.0, max_per_day=0)
+[2026-12-01 23:48:12]  INFO      api_server            ADMIN: key_sha256=f986d999 action=create_key target=web success=True extra=None
+[2026-12-01 23:49:23]  INFO      performance_analyzer  Configuration loaded from /home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-server/config.yaml
+[2026-12-01 23:49:46]  INFO      inference_engine      Request 080c3124 carries an explicit 3600s total deadline; it will be enforced by the caller, not by AsyncTokenBuffer.
+[2026-12-01 23:49:46]  INFO      inference_engine      Prefill budget for 080c3124: 120.0s (est_prompt_tokens=54, ewma_prefill_tps=4.00)
+[2026-12-01 23:49:46]  INFO      chunked_prefill       chunked_prefill entry: total=54 min_tokens=256 chunk=256 cache_present=True cache_entries=0
+[2026-12-01 23:49:46]  INFO      chunked_prefill       chunked_prefill skip: prompt 54 tok < min_tokens 256 — leaving evaluation to the caller's generate() path
+[2026-12-01 23:49:46]  INFO      inference_engine      Prefill 080c3124: total=54 reused=0 evaluated=0 cache_hit=False in 0.0s
+[2026-12-01 23:49:49]  ERROR     inference_engine      llama.cpp error after 0 tokens: too many indices for array: array is 0-dimensional, but 1 were indexed
+[2026-12-01 23:49:49]  ERROR     api_server            [080c3124] plain-text stream failed: too many indices for array: array is 0-dimensional, but 1 were indexed
+Traceback (most recent call last):
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-server/local_llm_server/serving/api_server.py", line 2743, in _stream_plain_text
+    async for tok in source:
+        _sent += 1
+        yield tok.encode() if isinstance(tok, str) else tok
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-server/local_llm_server/serving/api_server.py", line 834, in _monitored_stream
+    token = pending.result()
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/throughput_optimizer.py", line 466, in generate_stream
+    async for tok in self._engine._stream_tokens(request):
+        yield tok
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 3497, in _stream_tokens
+    async for tok in self._dispatch(model.llm, req, finish_reason_future):
+        yield tok
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 3545, in _dispatch
+    async for t in self._llama_stream(llm, req, finish_reason_future):
+        yield t
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 3962, in _llama_stream
+    async for tok in buf:
+        yield tok
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 648, in __aiter__
+    raise item
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 3897, in _produce
+    for chunk in llm(
+                 ~~~^
+            req.prompt, max_tokens=_max_tokens, temperature=temp,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            top_p=top_p, top_k=top_k, stop=_stop, stream=True,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            **_extra_kwargs,
+            ^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "/home/deve-oops/DEVE-BOX/lib/python3.14/site-packages/llama_cpp/llama.py", line 1394, in _create_completion
+    for token in self.generate(
+                 ~~~~~~~~~~~~~^
+        prompt_tokens,
+        ^^^^^^^^^^^^^^
+    ...<14 lines>...
+        grammar=grammar,
+        ^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "/home/deve-oops/DEVE-BOX/lib/python3.14/site-packages/llama_cpp/llama.py", line 977, in generate
+    self.eval(tokens)
+    ~~~~~~~~~^^^^^^^^
+  File "/home/deve-oops/DEVE-BOX/lib/python3.14/site-packages/llama_cpp/llama.py", line 682, in eval
+    self.input_ids[n_past : n_past + n_tokens] = batch
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: too many indices for array: array is 0-dimensional, but 1 were indexed
+[2026-12-01 23:49:49]  INFO      api_server            POST /v1/chat/smart → 500  3408.7ms  tok=1  ttft=3408ms  dec_tps=n/a  key=web  id=080c3124
+[2026-12-01 23:50:28]  INFO      inference_engine      Request f357f9e2 carries an explicit 3600s total deadline; it will be enforced by the caller, not by AsyncTokenBuffer.
+[2026-12-01 23:50:28]  INFO      inference_engine      Prefill budget for f357f9e2: 120.0s (est_prompt_tokens=54, ewma_prefill_tps=4.00)
+[2026-12-01 23:50:28]  INFO      chunked_prefill       chunked_prefill entry: total=54 min_tokens=256 chunk=256 cache_present=True cache_entries=0
+[2026-12-01 23:50:28]  INFO      chunked_prefill       chunked_prefill skip: prompt 54 tok < min_tokens 256 — leaving evaluation to the caller's generate() path
+[2026-12-01 23:50:28]  INFO      inference_engine      Prefill f357f9e2: total=54 reused=0 evaluated=0 cache_hit=False in 0.0s
+[2026-12-01 23:50:28]  ERROR     inference_engine      llama.cpp error after 0 tokens: too many indices for array: array is 0-dimensional, but 1 were indexed
+[2026-12-01 23:50:28]  ERROR     api_server            [f357f9e2] plain-text stream failed: too many indices for array: array is 0-dimensional, but 1 were indexed
+Traceback (most recent call last):
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-server/local_llm_server/serving/api_server.py", line 2743, in _stream_plain_text
+    async for tok in source:
+        _sent += 1
+        yield tok.encode() if isinstance(tok, str) else tok
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-server/local_llm_server/serving/api_server.py", line 834, in _monitored_stream
+    token = pending.result()
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/throughput_optimizer.py", line 466, in generate_stream
+    async for tok in self._engine._stream_tokens(request):
+        yield tok
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 3497, in _stream_tokens
+    async for tok in self._dispatch(model.llm, req, finish_reason_future):
+        yield tok
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 3545, in _dispatch
+    async for t in self._llama_stream(llm, req, finish_reason_future):
+        yield t
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 3962, in _llama_stream
+    async for tok in buf:
+        yield tok
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 648, in __aiter__
+    raise item
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 3897, in _produce
+    for chunk in llm(
+                 ~~~^
+            req.prompt, max_tokens=_max_tokens, temperature=temp,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            top_p=top_p, top_k=top_k, stop=_stop, stream=True,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            **_extra_kwargs,
+            ^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "/home/deve-oops/DEVE-BOX/lib/python3.14/site-packages/llama_cpp/llama.py", line 1394, in _create_completion
+    for token in self.generate(
+                 ~~~~~~~~~~~~~^
+        prompt_tokens,
+        ^^^^^^^^^^^^^^
+    ...<14 lines>...
+        grammar=grammar,
+        ^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "/home/deve-oops/DEVE-BOX/lib/python3.14/site-packages/llama_cpp/llama.py", line 977, in generate
+    self.eval(tokens)
+    ~~~~~~~~~^^^^^^^^
+  File "/home/deve-oops/DEVE-BOX/lib/python3.14/site-packages/llama_cpp/llama.py", line 682, in eval
+    self.input_ids[n_past : n_past + n_tokens] = batch
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: too many indices for array: array is 0-dimensional, but 1 were indexed
+[2026-12-01 23:50:28]  INFO      api_server            POST /v1/chat/smart → 500  126.3ms  tok=1  ttft=125ms  dec_tps=n/a  key=web  id=f357f9e2
+[2026-12-01 23:50:48]  INFO      inference_engine      Request ded03d47 carries an explicit 3600s total deadline; it will be enforced by the caller, not by AsyncTokenBuffer.
+[2026-12-01 23:50:48]  INFO      inference_engine      Prefill budget for ded03d47: 120.0s (est_prompt_tokens=42, ewma_prefill_tps=4.00)
+[2026-12-01 23:50:48]  INFO      chunked_prefill       chunked_prefill entry: total=42 min_tokens=256 chunk=256 cache_present=True cache_entries=0
+[2026-12-01 23:50:48]  INFO      chunked_prefill       chunked_prefill skip: prompt 42 tok < min_tokens 256 — leaving evaluation to the caller's generate() path
+[2026-12-01 23:50:48]  INFO      inference_engine      Prefill ded03d47: total=42 reused=0 evaluated=0 cache_hit=False in 0.0s
+[2026-12-01 23:50:48]  ERROR     inference_engine      llama.cpp error after 0 tokens: too many indices for array: array is 0-dimensional, but 1 were indexed
+[2026-12-01 23:50:48]  ERROR     api_server            [ded03d47] plain-text stream failed: too many indices for array: array is 0-dimensional, but 1 were indexed
+Traceback (most recent call last):
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-server/local_llm_server/serving/api_server.py", line 2743, in _stream_plain_text
+    async for tok in source:
+        _sent += 1
+        yield tok.encode() if isinstance(tok, str) else tok
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-server/local_llm_server/serving/api_server.py", line 834, in _monitored_stream
+    token = pending.result()
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/throughput_optimizer.py", line 466, in generate_stream
+    async for tok in self._engine._stream_tokens(request):
+        yield tok
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 3497, in _stream_tokens
+    async for tok in self._dispatch(model.llm, req, finish_reason_future):
+        yield tok
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 3545, in _dispatch
+    async for t in self._llama_stream(llm, req, finish_reason_future):
+        yield t
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 3962, in _llama_stream
+    async for tok in buf:
+        yield tok
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 648, in __aiter__
+    raise item
+  File "/home/deve-oops/AMB-OPT/local-llm-cloud/local-llm-core/local_llm_core/engine/inference/inference_engine.py", line 3897, in _produce
+    for chunk in llm(
+                 ~~~^
+            req.prompt, max_tokens=_max_tokens, temperature=temp,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            top_p=top_p, top_k=top_k, stop=_stop, stream=True,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            **_extra_kwargs,
+            ^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "/home/deve-oops/DEVE-BOX/lib/python3.14/site-packages/llama_cpp/llama.py", line 1394, in _create_completion
+    for token in self.generate(
+                 ~~~~~~~~~~~~~^
+        prompt_tokens,
+        ^^^^^^^^^^^^^^
+    ...<14 lines>...
+        grammar=grammar,
+        ^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "/home/deve-oops/DEVE-BOX/lib/python3.14/site-packages/llama_cpp/llama.py", line 977, in generate
+    self.eval(tokens)
+    ~~~~~~~~~^^^^^^^^
+  File "/home/deve-oops/DEVE-BOX/lib/python3.14/site-packages/llama_cpp/llama.py", line 682, in eval
+    self.input_ids[n_past : n_past + n_tokens] = batch
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: too many indices for array: array is 0-dimensional, but 1 were indexed
+[2026-12-01 23:50:48]  INFO      api_server            POST /v1/chat/smart → 500  36.6ms  tok=1  ttft=36ms  dec_tps=n/a  key=web  id=ded03d47
+[2026-12-01 23:51:57]  INFO      batched_engine        admit seq_id=1 rid=d88970fc prompt_len=784 reused=82
+[2026-12-01 23:52:14]  INFO      telemetry             Unusual reading: gpu_0_temp=63.00 (z=4.0, mean=49.76)
+[2026-12-01 23:53:11]  INFO      batched_engine        evict seq=1 rid=d88970fc gen=168 retained=951
+[2026-12-01 23:53:11]  WARNING   api_server            Decode 2.94 tok/s for 'qwen3-4b' is 59% of its benchmark (4.96 tok/s, KV=f16). Likely configuration drift or contention — run `llm-server calibrate --force` with the service stopped.
+[2026-12-01 23:53:11]  INFO      api_server            POST /v1/chat/completions → 200  73532.3ms  tok=162  ttft=18741ms  dec_tps=2.94  key=cli  id=d88970fc
